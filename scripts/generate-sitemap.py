@@ -11,7 +11,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from xml.sax.saxutils import escape
 
-DEFAULT_SITE_URL = "https://bkhome9199-cloud.github.io/Y-h-c-c-truy-n/"
+DEFAULT_SITE_URL = "https://xn--yhct-tcs-qcb.vn/"
 
 
 def parse_iso_datetime(value: str) -> datetime | None:

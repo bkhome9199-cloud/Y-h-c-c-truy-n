@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://bkhome9199-cloud.github.io/Y-h-c-c-truy-n/sitemap.xml
+Sitemap: https://xn--yhct-tcs-qcb.vn/sitemap.xml
