@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://xn--yhct-tcs-qcb.vn/</loc>
-    <lastmod>2026-11-28T00:30:00Z</lastmod>
+    <lastmod>2026-12-04T00:30:00Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -57,6 +57,12 @@
   <url>
     <loc>https://xn--yhct-tcs-qcb.vn/?bai-viet=giai-dap-6-cau-hoi-thuong-gap-khi-tiep-can-tdcs</loc>
     <lastmod>2026-11-28T00:30:00Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://xn--yhct-tcs-qcb.vn/?bai-viet=dau-moi-co-vai-gay-dan-van-phong-trong-diem-c4-c7</loc>
+    <lastmod>2026-12-04T00:30:00Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
