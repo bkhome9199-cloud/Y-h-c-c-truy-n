@@ -2,8 +2,10 @@ name: Scheduled Publish & Sitemap Update
 
 on:
   schedule:
-    # Chạy lúc 00:35 UTC hằng ngày (tức 07:35 sáng giờ Việt Nam UTC+7, ngay sau mốc xuất bản 07:30)
+    # Chạy dự phòng 3 khung giờ buổi sáng (07:35, 08:35, 10:35 giờ Việt Nam UTC+7) tránh bỏ sót do hàng đợi GitHub
     - cron: '35 0 * * *'
+    - cron: '35 1 * * *'
+    - cron: '35 3 * * *'
   push:
     branches:
       - main
@@ -11,12 +13,48 @@ on:
       - 'articles.json'
       - 'index.html'
       - 'scripts/generate-sitemap.py'
+      - 'scripts/watermark-images.py'
+      - '**.jpg'
+      - '**.jpeg'
+      - '**.png'
   workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
+  watermark-new-images:
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python & Pillow
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Pillow & DejaVu Vietnamese font
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq fonts-dejavu-core
+          pip install --quiet pillow
+
+      - name: Watermark any unwatermarked images
+        run: python3 scripts/watermark-images.py
+
+      - name: Commit and push watermarked images
+        run: |
+          if git diff --quiet && [ -z "$(git ls-files --others --exclude-standard)" ]; then
+            echo "Không có ảnh mới cần gắn watermark."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "chore: auto-watermark new images (Mộc Tâm : 0898765865)"
+          git push
+
   update-sitemap:
     runs-on: ubuntu-latest
     steps:
