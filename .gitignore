@@ -1,0 +1,6 @@
+# Hồ sơ thô và ảnh chưa duyệt chỉ lưu cục bộ trên máy, không đẩy lên GitHub công khai
+content-inbox/
+content-published/
+.DS_Store
+__pycache__/
+*.pyc

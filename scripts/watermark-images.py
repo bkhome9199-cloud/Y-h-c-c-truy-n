@@ -15,7 +15,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageOps
 WATERMARK_TEXT = "Mộc Tâm : 0898765865"
 MANIFEST_FILE = ".watermark-manifest.json"
 SUPPORTED_EXTS = {".jpg", ".jpeg", ".png"}
-EXCLUDED_PREFIXES = (".git/", "scripts/", ".agents/", ".github/")
+EXCLUDED_PREFIXES = (".git/", "scripts/", ".agents/", ".github/", "content-inbox/", "content-published/", "studio/")
 
 FONT_CANDIDATES = [
     "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",

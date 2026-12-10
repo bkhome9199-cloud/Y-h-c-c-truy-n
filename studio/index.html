@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Mộc Tâm Content Studio • Quy Trình Lên Bài Website &amp; Facebook</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        jade: { 950: '#0A2118', 900: '#1B4332', 800: '#24553F', 100: '#E6F1EC', 50: '#F2F8F5' },
+                        gold: { 700: '#9A7418', 600: '#C59B27', 500: '#D4AF37', 300: '#EDD88E', 100: '#FBF5E4' },
+                        cinnabar: { 800: '#78191C', 700: '#9B2226', 100: '#FBEAEA' },
+                        silk: { 50: '#FDFCFA', 100: '#FAF8F3', 200: '#F2EDE1', 300: '#E5DEC9' },
+                        ink: { 900: '#1A201D', 700: '#37403B', 500: '#5F6B64' }
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-silk-100 text-ink-900 font-sans antialiased min-h-screen">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-30 bg-jade-900 text-silk-50 border-b border-gold-500/40 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div>
+                <h1 class="font-serif text-xl sm:text-2xl font-bold text-gold-300 leading-tight">
+                    MỘC TÂM CONTENT STUDIO
+                </h1>
+                <p class="text-[11px] sm:text-xs text-silk-200/90">
+                    Nhập thông tin bệnh &amp; ảnh → Dựng bài Website + Facebook → Duyệt &amp; Tự động gắn watermark
+                </p>
+            </div>
+            <div class="flex items-center gap-2 text-xs">
+                <span class="px-3 py-1.5 rounded-full bg-jade-950/70 border border-gold-500/35 text-gold-300 font-semibold">
+                    Y sỹ YHCT Bằng DY
+                </span>
+                <button type="button" id="refresh-state-btn" class="px-3 py-1.5 rounded-full bg-silk-50/10 hover:bg-silk-50/20 text-silk-50 font-semibold transition-colors">
+                    ↻ Làm mới dữ liệu
+                </button>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="bg-jade-950/70 border-t border-gold-500/20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-wrap gap-2 py-2">
+                <button type="button" data-tab="input" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-gold-500 text-jade-950 transition-all">
+                    1. Nhập Thông Tin Đầu Vào
+                </button>
+                <button type="button" data-tab="review" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-silk-200 hover:bg-jade-800 transition-all">
+                    2. Duyệt &amp; Xuất Bản (<span id="pending-badge">0</span>)
+                </button>
+                <button type="button" data-tab="schedule" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-silk-200 hover:bg-jade-800 transition-all">
+                    3. Lịch Đăng &amp; Kho Bài (<span id="articles-badge">0</span>)
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+
+        <!-- TAB 1: NHẬP THÔNG TIN ĐẦU VÀO -->
+        <section id="tab-input" class="tab-panel space-y-6">
+            <div class="bg-silk-50 rounded-3xl border border-gold-600/30 shadow-sm p-5 sm:p-8 space-y-6">
+                <div class="border-b border-gold-600/20 pb-4">
+                    <span class="text-[11px] font-bold uppercase tracking-widest text-cinnabar-700">Bước 1 • Đầu Vào Chuyên Môn</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-jade-900 mt-1">
+                        Cung Cấp Thông Tin Bệnh Lý &amp; Hình Ảnh
+                    </h2>
+                    <p class="text-xs sm:text-sm text-ink-700 mt-1">
+                        Anh/chị chỉ cần ghi tự nhiên triệu chứng, nhận định và chọn ảnh chụp. Sau đó có thể gửi sang AI phân tích viết bài chuẩn y khoa hoặc tự tạo khung nháp nhanh.
+                    </p>
+                </div>
+
+                <form id="input-form" class="space-y-5">
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="md:col-span-2">
+                            <label class="block text-xs font-bold uppercase tracking-wider text-jade-900 mb-1.5">
+                                Tên bệnh / Chủ đề bài viết *
+                            </label>
+                            <input type="text" id="in-title" required placeholder="Ví dụ: Đau thần kinh tọa do chèn ép L4–L5 khi trời trở lạnh" class="w-full px-4 py-3 rounded-2xl border border-gold-600/30 bg-silk-100 text-sm focus:outline-none focus:border-jade-900">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-jade-900 mb-1.5">
+                                Nhóm chủ đề Website
+                            </label>
+                            <select id="in-topic" class="w-full px-4 py-3 rounded-2xl border border-gold-600/30 bg-silk-100 text-sm focus:outline-none focus:border-jade-900">
+                                <option value="Tác động cột sống">Tác động cột sống</option>
+                                <option value="Chăm sóc da dưỡng sinh">Chăm sóc da dưỡng sinh</option>
+                                <option value="Nam dược & Dưỡng sinh">Nam dược &amp; Dưỡng sinh</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-jade-900 mb-1.5">
+                                Nhóm chuyên sâu (Gợi ý bài liên quan)
+                            </label>
+                            <select id="in-subtopic" class="w-full px-4 py-3 rounded-2xl border border-gold-600/30 bg-silk-100 text-sm focus:outline-none focus:border-jade-900">
+                                <option value="Cột sống">Cột sống</option>
+                                <option value="Cổ vai gáy">Cổ vai gáy</option>
+                                <option value="Chăm sóc da dưỡng sinh">Chăm sóc da dưỡng sinh</option>
+                                <option value="Nam dược & Dưỡng sinh">Nam dược &amp; Dưỡng sinh</option>
+                            </select>
+                        </div>
+
+                        <div class="md:col-span-2">
+                            <label class="block text-xs font-bold uppercase tracking-wider text-jade-900 mb-1.5">
+                                Lịch hẹn đăng dự kiến trên Website (Tự động gợi ý Thứ 3 / Thứ 6 lúc 07:30)
+                            </label>
+                            <div class="grid sm:grid-cols-2 gap-3">
+                                <select id="in-slot-select" class="w-full px-4 py-3 rounded-2xl border border-gold-600/30 bg-silk-100 text-sm focus:outline-none focus:border-jade-900"></select>
+                                <input type="text" id="in-custom-date" placeholder="Hoặc nhập ISO: 2026-12-18T07:30:00+07:00" class="w-full px-4 py-3 rounded-2xl border border-gold-600/30 bg-silk-100 text-sm focus:outline-none focus:border-jade-900">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-jade-900 mb-1.5">
+                                Triệu chứng &amp; Bối cảnh người bệnh
+                            </label>
+                            <textarea id="in-symptoms" rows="4" placeholder="Ví dụ: Đau âm ỉ thắt lưng lan xuống mông phải, tê mặt ngoài bắp chân, tăng khi ngồi lâu hoặc gặp gió lạnh..." class="w-full px-4 py-3 rounded-2xl border border-gold-600/30 bg-silk-100 text-sm focus:outline-none focus:border-jade-900"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-jade-900 mb-1.5">
+                                Trọng điểm đốt sống / Huyệt vị / Thảo dược liên quan
+                            </label>
+                            <textarea id="in-findings" rows="4" placeholder="Ví dụ: Trọng điểm L4–L5 lệch phải, cơ dựng sống co dày, huyệt Hoàn Khiêu, Ủy Trung, Ngải cứu sao muối..." class="w-full px-4 py-3 rounded-2xl border border-gold-600/30 bg-silk-100 text-sm focus:outline-none focus:border-jade-900"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-jade-900 mb-1.5">
+                                Hướng xử trí &amp; Bài tập / Chăm sóc tại nhà
+                            </label>
+                            <textarea id="in-treatment" rows="4" placeholder="Ví dụ: Giải tỏa phần mềm đầu ngón tay dọc cơ cạnh sống, kết hợp bài tập kéo giãn cơ hình lê, giữ ấm Mệnh Môn..." class="w-full px-4 py-3 rounded-2xl border border-gold-600/30 bg-silk-100 text-sm focus:outline-none focus:border-jade-900"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-jade-900 mb-1.5">
+                                Lưu ý an toàn &amp; Chống chỉ định (nếu có)
+                            </label>
+                            <textarea id="in-safety" rows="4" placeholder="Ví dụ: Không vặn bẻ khớp thô bạo; nếu tê yếu chân tiến triển nhanh hoặc rối loạn tiểu tiện cần khám chuyên khoa ngay..." class="w-full px-4 py-3 rounded-2xl border border-gold-600/30 bg-silk-100 text-sm focus:outline-none focus:border-jade-900"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Upload hình ảnh -->
+                    <div class="p-5 rounded-2xl bg-jade-50 border border-dashed border-jade-900/30 space-y-3">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <p class="text-sm font-bold text-jade-900">Hình ảnh minh họa / Ảnh lâm sàng đính kèm</p>
+                                <p class="text-xs text-ink-700">Khi anh/chị bấm Duyệt xuất bản, hệ thống sẽ tự động gắn watermark <strong>Mộc Tâm : 0898765865</strong> lên ảnh.</p>
+                            </div>
+                            <label class="cursor-pointer inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-jade-900 hover:bg-jade-800 text-silk-50 text-xs font-semibold transition-colors shrink-0">
+                                <span>+ Chọn ảnh từ máy (.jpg, .png)</span>
+                                <input type="file" id="in-images" accept="image/jpeg,image/png" multiple class="hidden">
+                            </label>
+                        </div>
+                        <div id="in-image-previews" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+                    </div>
+
+                    <div id="input-error" class="hidden p-4 rounded-2xl bg-cinnabar-100 border border-cinnabar-700 text-cinnabar-800 text-xs sm:text-sm font-medium"></div>
+
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
+                        <button type="button" id="save-for-ai-btn" class="px-6 py-3.5 rounded-2xl bg-jade-900 hover:bg-jade-800 text-silk-50 font-semibold text-sm shadow-md transition-colors">
+                            1. Lưu Hồ Sơ &amp; Tạo Lệnh Gửi AI Phân Tích
+                        </button>
+                        <button type="button" id="save-quick-draft-btn" class="px-6 py-3.5 rounded-2xl bg-gold-600 hover:bg-gold-700 text-silk-50 font-semibold text-sm shadow-md transition-colors">
+                            2. Tự Tạo Khung Nháp Nhanh Để Sửa Ngay →
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Kết quả sau khi lưu hồ sơ gửi AI -->
+                <div id="ai-handoff-box" class="hidden p-5 rounded-2xl bg-jade-900 text-silk-50 space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-bold uppercase tracking-wider text-gold-300">✓ Đã lưu hồ sơ vào content-inbox/</span>
+                        <button type="button" id="copy-ai-prompt-btn" class="px-4 py-1.5 rounded-full bg-gold-500 text-jade-950 text-xs font-bold hover:bg-gold-300 transition-colors">
+                            Sao chép câu lệnh gửi AI
+                        </button>
+                    </div>
+                    <p class="text-xs text-silk-200">
+                        Anh/chị chỉ cần bấm nút màu vàng ở trên rồi dán vào khung chat Antigravity. Sau khi AI phân tích dựng xong bài, quay lại <strong>Tab 2 (Duyệt &amp; Xuất Bản)</strong> bấm làm mới để duyệt và đăng!
+                    </p>
+                    <pre id="ai-prompt-text" class="p-3 rounded-xl bg-jade-950 text-gold-300 text-xs whitespace-pre-wrap font-mono"></pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: DUYỆT NỘI DUNG & XUẤT BẢN -->
+        <section id="tab-review" class="tab-panel hidden space-y-6">
+            <div class="grid lg:grid-cols-12 gap-6 items-start">
+                <!-- Danh sách hồ sơ bên trái -->
+                <aside class="lg:col-span-4 bg-silk-50 rounded-3xl border border-gold-600/30 p-5 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h2 class="font-serif text-xl font-bold text-jade-900">Hồ Sơ Trong Hộp Thư</h2>
+                        <span class="text-xs text-ink-500">content-inbox/</span>
+                    </div>
+                    <div id="inbox-list" class="space-y-2.5"></div>
+                </aside>
+
+                <!-- Khung duyệt song song Website + Facebook bên phải -->
+                <div class="lg:col-span-8 bg-silk-50 rounded-3xl border border-gold-600/30 p-5 sm:p-7 space-y-5">
+                    <div id="review-empty" class="py-12 text-center text-sm text-ink-500">
+                        Chọn một hồ sơ ở cột bên trái để xem thông tin, chỉnh sửa bài Website + bài Facebook và bấm duyệt xuất bản.
+                    </div>
+
+                    <div id="review-awaiting-ai" class="hidden space-y-4">
+                        <div class="p-5 rounded-2xl bg-gold-100 border border-gold-600/35 space-y-2">
+                            <p class="font-serif text-2xl font-bold text-jade-900">Hồ sơ này đang chờ AI phân tích dựng bài</p>
+                            <p class="text-xs sm:text-sm text-ink-700">Sao chép câu lệnh dưới đây gửi vào khung chat Antigravity để AI đọc bệnh + ảnh và dựng sẵn bài Website + bài Facebook vào đây cho anh/chị duyệt:</p>
+                            <pre id="review-ai-prompt" class="p-3 rounded-xl bg-silk-50 border border-gold-600/25 text-xs text-jade-900 whitespace-pre-wrap font-mono"></pre>
+                            <div class="flex flex-wrap gap-2 pt-2">
+                                <button type="button" id="review-copy-ai-btn" class="px-4 py-2 rounded-xl bg-jade-900 text-silk-50 text-xs font-semibold">Sao chép câu lệnh gửi AI</button>
+                                <button type="button" id="review-delete-btn-1" class="px-4 py-2 rounded-xl bg-cinnabar-100 text-cinnabar-800 text-xs font-semibold">Xóa hồ sơ này</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="review-editor" class="hidden space-y-6">
+                        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-gold-600/20 pb-4">
+                            <div>
+                                <span id="rev-status-badge" class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-gold-100 text-gold-700"></span>
+                                <h3 id="rev-header-title" class="font-serif text-2xl font-bold text-jade-900 mt-1"></h3>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <button type="button" id="save-draft-btn" class="px-4 py-2 rounded-xl bg-silk-200 hover:bg-silk-300 text-ink-900 text-xs font-semibold transition-colors">
+                                    Lưu chỉnh sửa
+                                </button>
+                                <button type="button" id="approve-publish-btn" class="px-5 py-2.5 rounded-xl bg-jade-900 hover:bg-jade-800 text-silk-50 text-xs sm:text-sm font-bold shadow-md transition-colors">
+                                    ✓ Duyệt &amp; Xuất Bản Lên Website
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="approve-result-box" class="hidden p-4 rounded-2xl bg-jade-50 border border-jade-900/25 text-xs sm:text-sm text-jade-900 space-y-2"></div>
+
+                        <div class="grid xl:grid-cols-2 gap-6">
+                            <!-- Cột 1: Bài Website -->
+                            <div class="space-y-3 p-4 rounded-2xl bg-silk-100/80 border border-gold-600/25">
+                                <div class="flex items-center justify-between">
+                                    <h4 class="font-serif text-xl font-bold text-jade-900">1. Bài Website (articles.json)</h4>
+                                    <span class="text-[11px] font-semibold text-jade-800">Tự động đăng theo giờ hẹn</span>
+                                </div>
+
+                                <div id="rev-image-preview-wrap" class="hidden rounded-xl overflow-hidden border border-gold-600/25 bg-white">
+                                    <img id="rev-image-preview" src="" alt="Ảnh bài viết" class="w-full max-h-48 object-cover">
+                                </div>
+
+                                <div>
+                                    <label class="block text-[11px] font-bold uppercase text-ink-500 mb-1">Mã ID (Slug URL)</label>
+                                    <input type="text" id="ed-id" class="w-full px-3 py-2 rounded-xl border border-gold-600/30 bg-silk-50 text-xs">
+                                </div>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <div>
+                                        <label class="block text-[11px] font-bold uppercase text-ink-500 mb-1">Chủ đề chính</label>
+                                        <select id="ed-topic" class="w-full px-3 py-2 rounded-xl border border-gold-600/30 bg-silk-50 text-xs">
+                                            <option value="Tác động cột sống">Tác động cột sống</option>
+                                            <option value="Chăm sóc da dưỡng sinh">Chăm sóc da dưỡng sinh</option>
+                                            <option value="Nam dược & Dưỡng sinh">Nam dược &amp; Dưỡng sinh</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-bold uppercase text-ink-500 mb-1">Nhóm liên quan</label>
+                                        <select id="ed-subtopic" class="w-full px-3 py-2 rounded-xl border border-gold-600/30 bg-silk-50 text-xs">
+                                            <option value="Cột sống">Cột sống</option>
+                                            <option value="Cổ vai gáy">Cổ vai gáy</option>
+                                            <option value="Chăm sóc da dưỡng sinh">Chăm sóc da dưỡng sinh</option>
+                                            <option value="Nam dược & Dưỡng sinh">Nam dược &amp; Dưỡng sinh</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-bold uppercase text-ink-500 mb-1">Tiêu đề bài Website</label>
+                                    <input type="text" id="ed-title" class="w-full px-3 py-2 rounded-xl border border-gold-600/30 bg-silk-50 text-xs font-semibold">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-bold uppercase text-ink-500 mb-1">Ngày giờ đăng (publishDate ISO +07:00)</label>
+                                    <input type="text" id="ed-publishDate" class="w-full px-3 py-2 rounded-xl border border-gold-600/30 bg-silk-50 text-xs font-mono">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-bold uppercase text-ink-500 mb-1">Tóm tắt ngắn</label>
+                                    <textarea id="ed-summary" rows="2" class="w-full px-3 py-2 rounded-xl border border-gold-600/30 bg-silk-50 text-xs"></textarea>
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-bold uppercase text-ink-500 mb-1">Nội dung chi tiết (mỗi đoạn cách 1 dòng trống)</label>
+                                    <textarea id="ed-paragraphs" rows="10" class="w-full px-3 py-2 rounded-xl border border-gold-600/30 bg-silk-50 text-xs leading-relaxed"></textarea>
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-bold uppercase text-ink-500 mb-1">Từ khóa (cách nhau dấu phẩy)</label>
+                                    <input type="text" id="ed-tags" class="w-full px-3 py-2 rounded-xl border border-gold-600/30 bg-silk-50 text-xs">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-bold uppercase text-ink-500 mb-1">Trích dẫn nguồn</label>
+                                    <input type="text" id="ed-citation" class="w-full px-3 py-2 rounded-xl border border-gold-600/30 bg-silk-50 text-xs">
+                                </div>
+                            </div>
+
+                            <!-- Cột 2: Bài Facebook -->
+                            <div class="space-y-3 p-4 rounded-2xl bg-jade-50/70 border border-jade-900/20 flex flex-col justify-between">
+                                <div class="space-y-3">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <h4 class="font-serif text-xl font-bold text-jade-900">2. Bài Facebook Ngắn Gọn</h4>
+                                        <button type="button" id="copy-fb-btn" class="px-3.5 py-1.5 rounded-full bg-jade-900 hover:bg-jade-800 text-silk-50 text-xs font-semibold transition-colors">
+                                            Sao chép bài Facebook
+                                        </button>
+                                    </div>
+                                    <p class="text-[11px] text-ink-700">
+                                        Anh/chị có thể sửa giọng văn trực tiếp ở đây rồi bấm <strong>Sao chép bài Facebook</strong> để tự đăng lên Fanpage/Trang cá nhân kèm ảnh đã gắn watermark.
+                                    </p>
+                                    <textarea id="ed-facebook" rows="18" class="w-full px-3.5 py-3 rounded-2xl border border-jade-900/20 bg-silk-50 text-xs sm:text-sm leading-relaxed"></textarea>
+                                    <p id="fb-char-count" class="text-[11px] text-ink-500 text-right"></p>
+                                </div>
+
+                                <div class="pt-3 border-t border-jade-900/15 flex flex-wrap items-center justify-between gap-2">
+                                    <a id="download-watermarked-img" href="#" download class="hidden px-3.5 py-2 rounded-xl bg-gold-600 hover:bg-gold-700 text-silk-50 text-xs font-semibold">
+                                        ↓ Tải ảnh đã gắn watermark để đăng FB
+                                    </a>
+                                    <button type="button" id="review-delete-btn-2" class="px-3 py-2 rounded-xl bg-cinnabar-100 hover:bg-cinnabar-700 hover:text-silk-50 text-cinnabar-800 text-xs font-semibold transition-colors">
+                                        Xóa hồ sơ nháp
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: LỊCH ĐĂNG & KHO BÀI -->
+        <section id="tab-schedule" class="tab-panel hidden">
+            <div class="bg-silk-50 rounded-3xl border border-gold-600/30 shadow-sm p-5 sm:p-8 space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-gold-600/20 pb-4">
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-widest text-cinnabar-700">Kiểm Soát Lịch Đăng Định Kỳ</span>
+                        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-jade-900 mt-1">
+                            Danh Sách Bài Trong articles.json
+                        </h2>
+                    </div>
+                    <p class="text-xs text-ink-500">Các bài hẹn giờ tương lai sẽ tự động hiện trên website đúng ngày giờ đã đặt.</p>
+                </div>
+                <div id="schedule-table" class="divide-y divide-gold-600/15"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        let appState = { articles: [], nextSlots: [], inbox: [], siteBaseUrl: 'https://xn--yhct-tcs-qcb.vn/' };
+        let selectedImages = [];
+        let activeSlug = null;
+
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const tabPanels = document.querySelectorAll('.tab-panel');
+
+        function switchTab(tabName) {
+            tabPanels.forEach(p => p.classList.toggle('hidden', p.id !== `tab-${tabName}`));
+            tabBtns.forEach(b => {
+                const active = b.dataset.tab === tabName;
+                b.className = active
+                    ? 'tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-gold-500 text-jade-950 transition-all'
+                    : 'tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-silk-200 hover:bg-jade-800 transition-all';
+            });
+        }
+
+        tabBtns.forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+
+        function formatViDateTime(iso) {
+            const d = new Date(iso);
+            if (Number.isNaN(d.getTime())) return iso;
+            return d.toLocaleString('vi-VN', {
+                weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric',
+                hour: '2-digit', minute: '2-digit'
+            });
+        }
+
+        function escapeHtml(s) {
+            return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        async function loadState() {
+            const res = await fetch('/api/state', { cache: 'no-store' });
+            appState = await res.json();
+            renderSlots();
+            renderInboxList();
+            renderScheduleTable();
+            document.getElementById('pending-badge').textContent = appState.inbox.filter(i => i.status !== 'approved').length;
+            document.getElementById('articles-badge').textContent = appState.articles.length;
+            if (activeSlug) {
+                const stillExists = appState.inbox.find(i => i.slug === activeSlug);
+                if (stillExists) selectInboxItem(activeSlug);
+            }
+        }
+
+        function renderSlots() {
+            const sel = document.getElementById('in-slot-select');
+            const nowIso = new Date().toISOString().slice(0, 19) + 'Z';
+            const opts = appState.nextSlots.map((slot, idx) =>
+                `<option value="${escapeHtml(slot)}">${idx === 0 ? '★ Gần nhất: ' : ''}${escapeHtml(formatViDateTime(slot))}</option>`
+            );
+            opts.push(`<option value="NOW">Đăng ngay sau khi duyệt</option>`);
+            sel.innerHTML = opts.join('');
+        }
+
+        function renderImagePreviews() {
+            const wrap = document.getElementById('in-image-previews');
+            wrap.innerHTML = selectedImages.map((img, i) => `
+                <div class="relative rounded-xl overflow-hidden border border-gold-600/30 bg-white">
+                    <img src="${img.dataUrl}" alt="${escapeHtml(img.name)}" class="w-full h-28 object-cover">
+                    <button type="button" data-rm-img="${i}" class="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-cinnabar-700 text-white text-xs font-bold">✕</button>
+                    <p class="px-2 py-1 text-[10px] text-ink-700 truncate">${escapeHtml(img.name)}</p>
+                </div>
+            `).join('');
+        }
+
+        document.getElementById('in-image-previews').addEventListener('click', (e) => {
+            const btn = e.target.closest('[data-rm-img]');
+            if (!btn) return;
+            selectedImages.splice(Number(btn.dataset.rmImg), 1);
+            renderImagePreviews();
+        });
+
+        document.getElementById('in-images').addEventListener('change', async (e) => {
+            const files = Array.from(e.target.files || []);
+            for (const f of files) {
+                const dataUrl = await new Promise((resolve) => {
+                    const reader = new FileReader();
+                    reader.onload = () => resolve(reader.result);
+                    reader.readAsDataURL(f);
+                });
+                selectedImages.push({ name: f.name, dataUrl });
+            }
+            renderImagePreviews();
+            e.target.value = '';
+        });
+
+        async function submitInput(createQuickDraft) {
+            const errBox = document.getElementById('input-error');
+            const title = document.getElementById('in-title').value.trim();
+            if (!title) {
+                errBox.textContent = 'Vui lòng nhập Tên bệnh / Chủ đề bài viết.';
+                errBox.classList.remove('hidden');
+                return;
+            }
+            errBox.classList.add('hidden');
+
+            const customDate = document.getElementById('in-custom-date').value.trim();
+            const slotVal = document.getElementById('in-slot-select').value;
+            let targetPublishDate = customDate || slotVal;
+            if (targetPublishDate === 'NOW') {
+                const d = new Date();
+                const offsetMin = -d.getTimezoneOffset();
+                const pad = n => String(Math.floor(Math.abs(n))).padStart(2, '0');
+                targetPublishDate = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}:00+07:00`;
+            }
+
+            const res = await fetch('/api/inbox', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    title,
+                    topic: document.getElementById('in-topic').value,
+                    subTopic: document.getElementById('in-subtopic').value,
+                    symptoms: document.getElementById('in-symptoms').value,
+                    clinicalFindings: document.getElementById('in-findings').value,
+                    treatmentNotes: document.getElementById('in-treatment').value,
+                    safetyNotes: document.getElementById('in-safety').value,
+                    targetPublishDate,
+                    images: selectedImages,
+                    createQuickDraft
+                })
+            });
+            const data = await res.json();
+            if (!data.ok) {
+                errBox.textContent = data.error || 'Có lỗi khi lưu hồ sơ.';
+                errBox.classList.remove('hidden');
+                return;
+            }
+
+            document.getElementById('input-form').reset();
+            selectedImages = [];
+            renderImagePreviews();
+            await loadState();
+            activeSlug = data.slug;
+
+            if (createQuickDraft) {
+                switchTab('review');
+                selectInboxItem(data.slug);
+            } else {
+                const box = document.getElementById('ai-handoff-box');
+                document.getElementById('ai-prompt-text').textContent = data.aiPrompt;
+                box.classList.remove('hidden');
+            }
+        }
+
+        document.getElementById('save-for-ai-btn').addEventListener('click', () => submitInput(false));
+        document.getElementById('save-quick-draft-btn').addEventListener('click', () => submitInput(true));
+
+        document.getElementById('copy-ai-prompt-btn').addEventListener('click', () => {
+            navigator.clipboard.writeText(document.getElementById('ai-prompt-text').textContent);
+            document.getElementById('copy-ai-prompt-btn').textContent = '✓ Đã sao chép!';
+            setTimeout(() => { document.getElementById('copy-ai-prompt-btn').textContent = 'Sao chép câu lệnh gửi AI'; }, 2000);
+        });
+
+        function renderInboxList() {
+            const list = document.getElementById('inbox-list');
+            if (appState.inbox.length === 0) {
+                list.innerHTML = `<p class="text-xs text-ink-500 py-4 text-center">Chưa có hồ sơ nào trong content-inbox/. Hãy tạo ở Tab 1.</p>`;
+                return;
+            }
+            const statusLabels = {
+                awaiting_ai: { text: 'Chờ AI phân tích', cls: 'bg-gold-100 text-gold-700' },
+                pending_review: { text: 'Chờ Y sỹ duyệt', cls: 'bg-cinnabar-100 text-cinnabar-800' },
+                approved: { text: 'Đã duyệt & lên lịch', cls: 'bg-jade-100 text-jade-900' }
+            };
+            list.innerHTML = appState.inbox.map(item => {
+                const st = statusLabels[item.status] || statusLabels.awaiting_ai;
+                const isSelected = item.slug === activeSlug;
+                return `
+                    <button type="button" data-select-slug="${escapeHtml(item.slug)}" class="w-full text-left p-3.5 rounded-2xl border transition-all ${isSelected ? 'bg-jade-50 border-jade-900 shadow-sm' : 'bg-silk-100/80 border-gold-600/25 hover:bg-jade-50/50'}">
+                        <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold ${st.cls}">${st.text}</span>
+                        <p class="font-semibold text-xs sm:text-sm text-jade-900 mt-1.5 line-clamp-2">${escapeHtml(item.input.title)}</p>
+                        <p class="text-[11px] text-ink-500 mt-1">${escapeHtml(item.input.subTopic)} • ${item.assets.length} ảnh</p>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        document.getElementById('inbox-list').addEventListener('click', (e) => {
+            const btn = e.target.closest('[data-select-slug]');
+            if (btn) selectInboxItem(btn.dataset.selectSlug);
+        });
+
+        function selectInboxItem(slug) {
+            activeSlug = slug;
+            renderInboxList();
+            const item = appState.inbox.find(i => i.slug === slug);
+            if (!item) return;
+
+            document.getElementById('review-empty').classList.add('hidden');
+            document.getElementById('approve-result-box').classList.add('hidden');
+
+            if (!item.draft) {
+                document.getElementById('review-awaiting-ai').classList.remove('hidden');
+                document.getElementById('review-editor').classList.add('hidden');
+                document.getElementById('review-ai-prompt').textContent =
+                    `Hãy xử lý hồ sơ \`${slug}\` trong thư mục \`content-inbox/${slug}/\` theo quy trình \`.agents/skills/yhct-content-pipeline/SKILL.md\`: đọc thông tin bệnh + xem ảnh đính kèm, phân tích chuẩn y khoa YHCT và dựng sẵn 2 bản nháp (Bài Website + Bài Facebook ngắn gọn) lưu vào \`content-inbox/${slug}/draft.json\` để tôi duyệt.`;
+                return;
+            }
+
+            document.getElementById('review-awaiting-ai').classList.add('hidden');
+            document.getElementById('review-editor').classList.remove('hidden');
+
+            const w = item.draft.websiteDraft || {};
+            document.getElementById('rev-status-badge').textContent =
+                item.status === 'approved' ? '✓ Đã duyệt & xuất bản vào articles.json' : 'Đang chờ Y sỹ duyệt';
+            document.getElementById('rev-header-title').textContent = w.title || item.input.title;
+
+            document.getElementById('ed-id').value = w.id || slug;
+            document.getElementById('ed-topic').value = w.topic || item.input.topic;
+            document.getElementById('ed-subtopic').value = w.subTopic || item.input.subTopic;
+            document.getElementById('ed-title').value = w.title || '';
+            document.getElementById('ed-publishDate').value = w.publishDate || item.input.targetPublishDate || '';
+            document.getElementById('ed-summary').value = w.summary || '';
+            document.getElementById('ed-paragraphs').value = (w.paragraphs || []).join('\n\n');
+            document.getElementById('ed-tags').value = (w.tags || []).join(', ');
+            document.getElementById('ed-citation').value = w.citation || '';
+            document.getElementById('ed-facebook').value = item.draft.facebookDraft || '';
+            updateFbCount();
+
+            const imgWrap = document.getElementById('rev-image-preview-wrap');
+            const imgEl = document.getElementById('rev-image-preview');
+            const dlBtn = document.getElementById('download-watermarked-img');
+            const previewRel = (item.status === 'approved' && w.image) ? w.image : (item.assets[0] || '');
+            if (previewRel) {
+                imgEl.src = `/files/${previewRel}?t=${Date.now()}`;
+                imgWrap.classList.remove('hidden');
+                if (item.status === 'approved' && w.image) {
+                    dlBtn.href = `/files/${w.image}`;
+                    dlBtn.classList.remove('hidden');
+                } else {
+                    dlBtn.classList.add('hidden');
+                }
+            } else {
+                imgWrap.classList.add('hidden');
+                dlBtn.classList.add('hidden');
+            }
+        }
+
+        function updateFbCount() {
+            const val = document.getElementById('ed-facebook').value || '';
+            document.getElementById('fb-char-count').textContent = `${val.length} ký tự`;
+        }
+        document.getElementById('ed-facebook').addEventListener('input', updateFbCount);
+
+        function collectDraftFromEditor() {
+            const item = appState.inbox.find(i => i.slug === activeSlug) || {};
+            const baseW = (item.draft && item.draft.websiteDraft) ? { ...item.draft.websiteDraft } : {};
+            const topic = document.getElementById('ed-topic').value;
+            const subTopic = document.getElementById('ed-subtopic').value;
+            const code = baseW.code || appState.nextCode || 'Chuyên Đề Mới';
+            baseW.id = document.getElementById('ed-id').value.trim();
+            baseW.code = code;
+            baseW.topic = topic;
+            baseW.subTopic = subTopic;
+            baseW.badge = baseW.badge || `${code} • ${subTopic}`;
+            baseW.category = baseW.category || `${code} • ${topic}`;
+            baseW.title = document.getElementById('ed-title').value.trim();
+            baseW.publishDate = document.getElementById('ed-publishDate').value.trim();
+            baseW.summary = document.getElementById('ed-summary').value.trim();
+            baseW.paragraphs = document.getElementById('ed-paragraphs').value
+                .split(/\n\s*\n/)
+                .map(s => s.trim())
+                .filter(Boolean);
+            baseW.tags = document.getElementById('ed-tags').value
+                .split(',')
+                .map(s => s.trim())
+                .filter(Boolean);
+            baseW.citation = document.getElementById('ed-citation').value.trim();
+            baseW.author = baseW.author || 'Y sỹ YHCT Bằng DY';
+            baseW.readingTime = baseW.readingTime || '5 phút đọc';
+
+            return {
+                slug: activeSlug,
+                inboxAsset: (item.draft && item.draft.inboxAsset) || (item.assets && item.assets[0]) || '',
+                websiteDraft: baseW,
+                facebookDraft: document.getElementById('ed-facebook').value
+            };
+        }
+
+        document.getElementById('save-draft-btn').addEventListener('click', async () => {
+            if (!activeSlug) return;
+            const payload = collectDraftFromEditor();
+            const res = await fetch('/api/draft/save', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            const data = await res.json();
+            if (data.ok) {
+                await loadState();
+                alert('Đã lưu chỉnh sửa bản nháp.');
+            }
+        });
+
+        document.getElementById('approve-publish-btn').addEventListener('click', async () => {
+            if (!activeSlug) return;
+            const payload = collectDraftFromEditor();
+            const btn = document.getElementById('approve-publish-btn');
+            btn.disabled = true;
+            btn.textContent = 'Đang gắn watermark & cập nhật...';
+            try {
+                const res = await fetch('/api/approve', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                if (!data.ok) {
+                    alert(data.error || 'Có lỗi khi xuất bản');
+                    return;
+                }
+                await loadState();
+                const box = document.getElementById('approve-result-box');
+                box.innerHTML = `
+                    <p class="font-bold">✓ Đã duyệt &amp; cập nhật bài viết lên hệ thống Website!</p>
+                    <p>• Đã thêm bài <strong>${escapeHtml(data.articleId)}</strong> vào <code>articles.json</code> (lịch: ${escapeHtml(formatViDateTime(data.publishDate))}).</p>
+                    ${data.image ? `<p>• Đã gắn watermark <strong>Mộc Tâm : 0898765865</strong> cho ảnh <code>${escapeHtml(data.image)}</code>.</p>` : ''}
+                    <p>• ${escapeHtml(data.sitemapLog || 'Đã cập nhật sitemap.xml')}</p>
+                    <p class="font-semibold text-cinnabar-700">Bước cuối: Anh/chị mở GitHub Desktop bấm <strong>Push origin</strong> để đưa lên mạng (và dùng nút Sao chép bài Facebook + Tải ảnh bên phải để đăng Facebook).</p>
+                `;
+                box.classList.remove('hidden');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = '✓ Duyệt & Xuất Bản Lên Website';
+            }
+        });
+
+        document.getElementById('copy-fb-btn').addEventListener('click', () => {
+            navigator.clipboard.writeText(document.getElementById('ed-facebook').value);
+            const btn = document.getElementById('copy-fb-btn');
+            btn.textContent = '✓ Đã sao chép bài FB!';
+            setTimeout(() => { btn.textContent = 'Sao chép bài Facebook'; }, 2200);
+        });
+
+        document.getElementById('review-copy-ai-btn').addEventListener('click', () => {
+            navigator.clipboard.writeText(document.getElementById('review-ai-prompt').textContent);
+            document.getElementById('review-copy-ai-btn').textContent = '✓ Đã sao chép!';
+            setTimeout(() => { document.getElementById('review-copy-ai-btn').textContent = 'Sao chép câu lệnh gửi AI'; }, 2000);
+        });
+
+        async function deleteCurrentInbox() {
+            if (!activeSlug || !confirm(`Xóa hồ sơ "${activeSlug}" khỏi content-inbox/?`)) return;
+            await fetch('/api/inbox/delete', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ slug: activeSlug })
+            });
+            activeSlug = null;
+            document.getElementById('review-empty').classList.remove('hidden');
+            document.getElementById('review-awaiting-ai').classList.add('hidden');
+            document.getElementById('review-editor').classList.add('hidden');
+            await loadState();
+        }
+        document.getElementById('review-delete-btn-1').addEventListener('click', deleteCurrentInbox);
+        document.getElementById('review-delete-btn-2').addEventListener('click', deleteCurrentInbox);
+
+        function renderScheduleTable() {
+            const wrap = document.getElementById('schedule-table');
+            const nowMs = Date.now();
+            const sorted = [...appState.articles].sort((a, b) => Date.parse(b.publishDate) - Date.parse(a.publishDate));
+            wrap.innerHTML = sorted.map(art => {
+                const isLive = Date.parse(art.publishDate) <= nowMs;
+                return `
+                    <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${isLive ? 'bg-jade-100 text-jade-900' : 'bg-gold-100 text-gold-700'}">
+                                    ${isLive ? 'Đã xuất bản' : 'Đang hẹn giờ'}
+                                </span>
+                                <span class="text-xs font-semibold text-cinnabar-700">${escapeHtml(art.code || '')} • ${escapeHtml(art.topic)}</span>
+                            </div>
+                            <p class="font-serif text-lg font-bold text-jade-900 mt-1">${escapeHtml(art.title)}</p>
+                        </div>
+                        <div class="text-xs text-ink-500 sm:text-right shrink-0">
+                            <p class="font-semibold text-ink-700">${escapeHtml(formatViDateTime(art.publishDate))}</p>
+                            <p class="font-mono text-[11px]">${escapeHtml(art.id)}</p>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        document.getElementById('refresh-state-btn').addEventListener('click', loadState);
+        loadState();
+    </script>
+</body>
+</html>

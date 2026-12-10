@@ -184,7 +184,7 @@ let enumerator = FileManager.default.enumerator(
 var imageFiles: [String] = []
 while let fileURL = enumerator?.nextObject() as? URL {
     let relPath = fileURL.path.replacingOccurrences(of: rootURL.path + "/", with: "")
-    if relPath.hasPrefix(".git") || relPath.hasPrefix("scripts/") || relPath.hasPrefix(".agents/") {
+    if relPath.hasPrefix(".git") || relPath.hasPrefix("scripts/") || relPath.hasPrefix(".agents/") || relPath.hasPrefix("content-inbox/") || relPath.hasPrefix("content-published/") || relPath.hasPrefix("studio/") {
         continue
     }
     let ext = fileURL.pathExtension.lowercased()
