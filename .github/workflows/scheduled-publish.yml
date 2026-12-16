@@ -13,6 +13,7 @@ on:
       - 'articles.json'
       - 'index.html'
       - 'scripts/generate-sitemap.py'
+      - 'scripts/generate-seo-pages.py'
       - 'scripts/watermark-images.py'
       - '**.jpg'
       - '**.jpeg'
@@ -69,14 +70,14 @@ jobs:
       - name: Generate sitemap.xml for published articles
         run: python3 scripts/generate-sitemap.py
 
-      - name: Commit and push updated sitemap.xml
+      - name: Commit and push updated sitemap.xml and SEO pages
         run: |
-          if git diff --quiet sitemap.xml && [ -z "$(git ls-files --others --exclude-standard sitemap.xml)" ]; then
-            echo "sitemap.xml không thay đổi."
+          if git diff --quiet sitemap.xml bai-viet && [ -z "$(git ls-files --others --exclude-standard sitemap.xml bai-viet)" ]; then
+            echo "sitemap.xml và bai-viet/ không thay đổi."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add sitemap.xml
-          git commit -m "chore: auto-update sitemap.xml for scheduled articles"
+          git add sitemap.xml bai-viet/
+          git commit -m "chore: auto-update sitemap.xml and SEO pages for scheduled articles"
           git push

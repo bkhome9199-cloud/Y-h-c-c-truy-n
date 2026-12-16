@@ -164,7 +164,7 @@ def build_quick_draft(input_data: dict, existing_articles: list[dict]) -> dict:
             "<strong>Chia sẻ chuyên môn từ Y sỹ YHCT Bằng DY:</strong><br>Nội dung đang được biên tập chi tiết theo chuẩn giáo trình Học viện Y Dược học Cổ truyền Việt Nam (BV Tuệ Tĩnh)."
         )
 
-    article_url = f"{SITE_BASE_URL}?bai-viet={slug}"
+    article_url = f"{SITE_BASE_URL}bai-viet/{slug}/"
     summary_text = (symptoms or findings or title).replace("\n", " ").strip()[:180]
     if len(summary_text) >= 178:
         summary_text = summary_text.rsplit(" ", 1)[0] + "..."

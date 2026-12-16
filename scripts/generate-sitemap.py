@@ -64,13 +64,13 @@ def generate_sitemap(
     ]
 
     for article_id, pub_dt in published:
-        article_url = f"{clean_base}?bai-viet={article_id}"
+        article_url = f"{clean_base}bai-viet/{article_id}/"
         url_entries.append(
             f"""  <url>
     <loc>{escape(article_url)}</loc>
     <lastmod>{pub_dt.strftime('%Y-%m-%dT%H:%M:%SZ')}</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
   </url>"""
         )
 
@@ -85,18 +85,33 @@ def generate_sitemap(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Generate sitemap.xml from published articles in articles.json")
+    parser = argparse.ArgumentParser(description="Generate sitemap.xml and per-article SEO pages from articles.json")
     parser.add_argument("--articles", default="articles.json", help="Path to articles.json")
     parser.add_argument("--output", default="sitemap.xml", help="Output path for sitemap.xml")
     parser.add_argument("--base-url", default=DEFAULT_SITE_URL, help="Canonical base URL of the website")
+    parser.add_argument("--no-pages", action="store_true", help="Skip generating bai-viet/<id>/index.html pages")
     args = parser.parse_args()
 
+    articles_path = Path(args.articles)
+    output_path = Path(args.output)
     pub_count, total_count = generate_sitemap(
-        Path(args.articles),
-        Path(args.output),
+        articles_path,
+        output_path,
         args.base_url,
     )
     print(f"Generated {args.output}: {pub_count}/{total_count} published articles included.")
+
+    if not args.no_pages:
+        import importlib.util
+
+        seo_script = Path(__file__).resolve().parent / "generate-seo-pages.py"
+        spec = importlib.util.spec_from_file_location("generate_seo_pages", seo_script)
+        if spec and spec.loader:
+            seo_mod = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(seo_mod)
+            seo_dir = output_path.parent / "bai-viet"
+            pages_count, _ = seo_mod.generate_seo_pages(articles_path, seo_dir, args.base_url)
+            print(f"Generated {pages_count}/{total_count} SEO article pages in {seo_dir}/.")
 
 
 if __name__ == "__main__":

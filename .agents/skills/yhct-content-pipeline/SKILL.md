@@ -34,7 +34,7 @@ Luôn tạo đồng thời 2 bản nháp với văn phong chân thành, dễ hi�
      - **Hook (1–2 câu):** Gợi đúng nỗi băn khoăn/triệu chứng thực tế của người bệnh.
      - **Giá trị cốt lõi (3–4 gạch đầu dòng ngắn):** Giải thích cơ chế YHCT/TĐCS dễ hiểu + gợi ý chăm sóc an toàn tại nhà.
      - **Lưu ý y khoa ngắn (1 câu):** Nhắc tránh vặn bẻ khớp / lưu ý an toàn.
-     - **CTA & Link bài đầy đủ:** Mời đọc bài chuyên sâu tại `https://xn--yhct-tcs-qcb.vn/?bai-viet=<id>`, thông tin tư vấn **Mộc Tâm - Dưỡng Cốt Nhuận Bì** • **Y sỹ YHCT Bằng DY** • ĐT/Zalo **0898 765 865**, kèm 4–6 hashtag phù hợp.
+     - **CTA & Link bài đầy đủ:** Mời đọc bài chuyên sâu tại `https://xn--yhct-tcs-qcb.vn/bai-viet/<id>/`, thông tin tư vấn **Mộc Tâm - Dưỡng Cốt Nhuận Bì** • **Y sỹ YHCT Bằng DY** • ĐT/Zalo **0898 765 865**, kèm 4–6 hashtag phù hợp.
 3. **Lưu bản nháp & Trình bày duyệt:**
    - Ghi cả `websiteDraft` và `facebookDraft` vào `content-inbox/<slug>/draft.json` (giữ nguyên cấu trúc JSON tương thích với Mộc Tâm Content Studio) và đặt `"status": "pending_review"`.
    - Trình bày rõ ràng cả 2 bản nháp cho Y sỹ duyệt; **KHÔNG** tự ý ghi vào `articles.json` hay xuất bản khi Y sỹ chưa xác nhận duyệt.
