@@ -465,8 +465,9 @@ class StudioHandler(BaseHTTPRequestHandler):
             inbox_asset_rel = str(body.get("inboxAsset", "")).strip()
             published_image_rel = str(website_draft.get("image", "")).strip()
 
-            # Nếu có ảnh từ content-inbox, copy ra images/ và gắn watermark Mộc Tâm : 0898765865
+            # Nếu có ảnh từ content-inbox, copy ảnh đại diện + các ảnh bổ sung ra images/ và gắn watermark
             watermark_log = ""
+            gallery_items: list[dict] = []
             if inbox_asset_rel:
                 src_img = (ROOT_DIR / inbox_asset_rel).resolve()
                 if str(src_img).startswith(str(INBOX_DIR.resolve())) and src_img.is_file():
@@ -476,6 +477,35 @@ class StudioHandler(BaseHTTPRequestHandler):
                     shutil.copy2(src_img, dest_img)
                     website_draft["image"] = dest_rel
                     published_image_rel = dest_rel
+                    gallery_items.append(
+                        {
+                            "src": dest_rel,
+                            "alt": str(website_draft.get("imageAlt") or website_draft.get("title") or ""),
+                            "caption": str(website_draft.get("imageAlt") or website_draft.get("title") or ""),
+                        }
+                    )
+
+                    assets_dir = (folder / "assets") if folder else None
+                    if assets_dir and assets_dir.is_dir():
+                        extra_idx = 2
+                        for extra_file in sorted(assets_dir.iterdir()):
+                            if not extra_file.is_file() or extra_file.resolve() == src_img:
+                                continue
+                            if extra_file.suffix.lower() not in (".jpg", ".jpeg", ".png"):
+                                continue
+                            extra_rel = f"images/{article_id}-{extra_idx}{extra_file.suffix.lower()}"
+                            shutil.copy2(extra_file, ROOT_DIR / extra_rel)
+                            gallery_items.append(
+                                {
+                                    "src": extra_rel,
+                                    "alt": f"{website_draft.get('title', article_id)} — Hình {extra_idx}",
+                                    "caption": f"{website_draft.get('title', article_id)} (Ảnh thực tế #{extra_idx})",
+                                }
+                            )
+                            extra_idx += 1
+
+                    if len(gallery_items) > 1:
+                        website_draft["gallery"] = gallery_items
                     watermark_log = run_watermark_tool()
             elif published_image_rel and (ROOT_DIR / published_image_rel).is_file():
                 watermark_log = run_watermark_tool()
