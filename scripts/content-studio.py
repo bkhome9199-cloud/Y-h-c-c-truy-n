@@ -70,7 +70,7 @@ def next_tue_fri_slots(existing_articles: list[dict], count: int = 6) -> list[st
     slots: list[str] = []
     cursor = now.date()
     while len(slots) < count:
-        if cursor.weekday() in (1, 4):  # Thứ 3 (1) hoặc Thứ 6 (4)
+        if cursor.weekday() in (1, 3, 5):  # Thứ 3 (1), Thứ 5 (3), Thứ 7 (5) — 3 bài/tuần
             candidate = dt.datetime(cursor.year, cursor.month, cursor.day, 7, 30, 0, tzinfo=tz)
             if candidate > now and cursor.isoformat() not in used_dates:
                 slots.append(candidate.isoformat())
