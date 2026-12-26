@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://xn--yhct-tcs-qcb.vn/</loc>
-    <lastmod>2026-12-24T00:30:00Z</lastmod>
+    <lastmod>2026-12-26T00:30:00Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -105,6 +105,12 @@
   <url>
     <loc>https://xn--yhct-tcs-qcb.vn/bai-viet/y-nghia-con-so-300-diem-bien-doi-va-300-hoc-tro-tien-phong/</loc>
     <lastmod>2026-12-24T00:30:00Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://xn--yhct-tcs-qcb.vn/bai-viet/tin-chuyen-mon-phong-ngua-dau-co-vai-gay-mua-lanh-cuoi-nam/</loc>
+    <lastmod>2026-12-26T00:30:00Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
